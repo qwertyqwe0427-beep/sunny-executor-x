@@ -1,0 +1,7 @@
+-- LocalScript / StarterCharacterScripts (R15 팔 흔들기, 애니메이션 ID 불필요)
+local RunService = game:GetService("RunService")
+local arm = script.Parent:WaitForChild("RightUpperArm")
+local joint = arm:WaitForChild("RightShoulder")
+RunService.Stepped:Connect(function(t)
+    joint.Transform = CFrame.Angles(0, 0, math.rad(140 + math.sin(t * 8) * 25))
+end)
